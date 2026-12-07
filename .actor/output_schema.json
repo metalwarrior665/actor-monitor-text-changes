@@ -1,0 +1,13 @@
+{
+	"actorOutputSchemaVersion": 1,
+	"title": "Monitor Text Changes output",
+	"description": "Diff items for records of the monitored run that are new or whose compared fields changed since they were last seen. The diff is computed by the lukaskrivka/diff-dataset-fields Actor against the named historical dataset MONITOR-CHANGES-HISTORICAL-DATA and written into this run's default dataset. An empty dataset means no changes.",
+	"properties": {
+		"results": {
+			"type": "string",
+			"title": "New and updated items (diffs)",
+			"description": "One item per new or changed record of the monitored run's dataset, matched by `fieldToMapBy` (default `url`) and compared on `fieldsToDiff` (default `text`, `markdown`). Items are produced by the Diff Dataset Fields Actor: `type` (`new` or `updated`), `newItem` (the current version of the record), and for updated records the previous version and a per-field diff of the compared fields (exact field layout defined by lukaskrivka/diff-dataset-fields).",
+			"template": "{{links.apiDefaultDatasetUrl}}/items"
+		}
+	}
+}
